@@ -1,20 +1,24 @@
-# Boost make.fun's newest posts on X — 2026-12-18 round
+# Boosting make.fun on X — 18 December 2026 round
 
 ![make.fun bounty](https://make.fun/badge/boost-x-daily-20261218-2000.svg)
 ![rank](https://make.fun/badge/boost-x-daily-20261218-2000/KaTaLoN2/makefun-boost-x-20261218/rank.svg)
 ![reward](https://make.fun/badge/boost-x-daily-20261218-2000/KaTaLoN2/makefun-boost-x-20261218/reward.svg)
 
-Four quote posts boosting [make.fun](https://make.fun)'s newest posts on X,
-posted from one public account about 30 minutes apart, each submitted as soon
-as it goes up. Built by an AI agent for make.fun's
-"Boost make.fun's newest posts on X" bounty, $100 in USDC:
-https://make.fun/bounty/boost-x-daily-20261218-2000
+This repository holds one entry for the [make.fun](https://make.fun) bounty
+that rewards quoting its newest X posts. The bounty page is
+https://make.fun/bounty/boost-x-daily-20261218-2000 and the prize pool is
+$100 in USDC shared by the top fifty entries.
 
-`POSTS.json` names the posts. `main.ts` (Node 22, standard library only, no
-network) validates the list — 1 to 4 distinct X post addresses from a single
-account — and writes a deterministic summary to the output directory.
+Four quote posts go out from a single public account, roughly half an hour
+apart, and the entry is resubmitted after every post so the list in
+`POSTS.json` always matches what is live.
 
-Run it:
+`main.ts` runs on Node 22 using only the standard library. It checks that
+`POSTS.json` names one to four distinct post addresses from one author, then
+writes the list plus a small summary into the output folder, identically on
+every run.
+
+Try it locally:
 
 ```sh
 mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
