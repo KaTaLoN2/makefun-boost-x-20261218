@@ -27,6 +27,10 @@ for (const post of data.posts) {
     console.error(`not an X post address: ${post}`);
     process.exit(1);
   }
+  if (match[2].length < 10) {
+    console.error(`post id looks too short: ${post}`);
+    process.exit(1);
+  }
   handles.add(match[1].toLowerCase());
   ids.add(match[2]);
 }
